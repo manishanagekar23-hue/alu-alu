@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Favorite Person 💖</title>
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+    text-align: center;
+}
+
+/* CINEMATIC INTRO */
+#intro {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, black, #000);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.fadeText {
+    font-size: 40px;
+    opacity: 0;
+    animation: fadeIn 3s forwards;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+/* MAIN */
+#main { display: none; }
+
+/* COUNTDOWN */
+#count {
+    font-size: 80px;
+    margin-top: 150px;
+}
+
+/* SLIDESHOW */
+#photo {
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    border: 6px solid white;
+    margin-top: 20px;
+    box-shadow: 0 0 30px pink;
+}
+
+/* LETTER */
+#letter {
+    display: none;
+    margin: 20px;
+    padding: 20px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+}
+
+/* FINAL TEXT */
+#final {
+    display: none;
+    font-size: 50px;
+    color: pink;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px pink; }
+    to { text-shadow: 0 0 40px red; }
+}
+
+/* HEARTS */
+.heart {
+    position: absolute;
+    color: red;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-10vh); }
+}
+
+button {
+    padding: 12px 25px;
+    border-radius: 25px;
+    border: none;
+    background: #ff007f;
+    color: white;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO STORY -->
+<div id="intro">
+    <div id="story" class="fadeText"></div>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+    <div id="count"></div>
+
+    <h1>🎉 Happy Birthday 🎉</h1>
+
+    <img id="photo" src=""C:\Users\asus\Pictures\Screenshots\IMG-20260320-WA0008.jpg"">
+
+    <br><br>
+    <button onclick="showLetter()">💌 Read This</button>
+
+    <div id="letter">
+        <h2>Dear Bestie 💖</h2>
+        <p>
+        From random talks to endless memories…  
+        You became my favorite part of life.  
+        I don’t say it enough, but you mean everything to me.  
+        I hope this makes your day as special as you are 💕  
+        </p>
+    </div>
+
+    <div id="final">YOU ARE MY PERSON 💖</div>
+</div>
+
+<audio id="music" loop>
+    <source src="C:\Users\asus\Downloads\Dooron Dooron Unplugged Paresh Pahuja 128 Kbps.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* STORY TEXT */
+let storyLines = [
+    "In a world full of people...",
+    "There was someone special...",
+    "Someone who changed everything...",
+    "That someone is YOU 💖"
+];
+
+let i = 0;
+function showStory() {
+    if(i < storyLines.length) {
+        document.getElementById("story").innerHTML = storyLines[i];
+        i++;
+        setTimeout(showStory, 2500);
+    } else {
+        setTimeout(startMain, 2000);
+    }
+}
+
+showStory();
+
+/* START MAIN */
+function startMain() {
+    document.getElementById("intro").style.display = "none";
+    document.getElementById("main").style.display = "block";
+    startCountdown();
+}
+
+/* COUNTDOWN */
+function startCountdown() {
+    let c = 3;
+    let el = document.getElementById("count");
+
+    let interval = setInterval(() => {
+        el.innerHTML = c;
+        c--;
+
+        if(c < 0) {
+            clearInterval(interval);
+            el.innerHTML = "";
+            reveal();
+        }
+    }, 1000);
+}
+
+/* REVEAL */
+function reveal() {
+    document.getElementById("music").play();
+    startSlideshow();
+    createHearts();
+
+    setTimeout(() => {
+        document.getElementById("final").style.display = "block";
+    }, 8000);
+}
+
+/* SLIDESHOW */
+let photos = ["C:\Users\asus\Pictures\Screenshots\IMG-20260320-WA0008.jpg","C:\Users\asus\Pictures\Screenshots\IMG-20260320-WA0009.jpg","C:\Users\asus\Pictures\Screenshots\IMG-20260320-WA0010.jpg"];
+let index = 0;
+
+function startSlideshow() {
+    setInterval(() => {
+        index = (index + 1) % photos.length;
+        document.getElementById("photo").src = photos[index];
+    }, 3000);
+}
+
+/* LETTER */
+function showLetter() {
+    document.getElementById("letter").style.display = "block";
+}
+
+/* HEARTS */
+function createHearts() {
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💖";
+
+        heart.style.left = Math.random()*100+"vw";
+        heart.style.fontSize = (Math.random()*20+10)+"px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 5000);
+    }, 300);
+}
+
+</script>
+
+</body>
+</html>
